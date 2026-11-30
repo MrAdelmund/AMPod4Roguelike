@@ -14,7 +14,7 @@ public class EnemyWaves : MonoBehaviour
     public float Scaling;
     public float WaveAmount;
     public bool WaveActive;
-
+    public int currentWave = 0;
     [Header("Spawn Settings")]
     public float spawnRate = 1f;
     
@@ -56,7 +56,7 @@ public class EnemyWaves : MonoBehaviour
         {
 
             WaveAmount = WaveAmount + 1;
-
+            currentWave++;
             for (int i = 0; i < 25; i++)
             {
                 int R = Random.Range(1, 101);
@@ -127,7 +127,7 @@ public class EnemyWaves : MonoBehaviour
                     spawnRate = 1.5f;
                 }
             }
-            if (WaveAmount == 10 && BossSpawned == false)
+            if (currentWave == 5 && BossSpawned == false)
             {
                 EnemyStats.maxHealth = 2000f;
                 EnemyStats.moveSpeed = 2f;
