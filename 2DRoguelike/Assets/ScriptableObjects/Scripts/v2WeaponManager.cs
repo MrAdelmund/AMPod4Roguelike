@@ -6,19 +6,19 @@ using UnityEngine;
 
 public class v2WeaponManager : MonoBehaviour
 {
-    
+
     [SerializeField]
     public int projectileCount = 1;
     [SerializeField]
     private float projectileSpread;
-   
+
     public float spreadAngle = 0f;
 
     [Header("References")]
     public WeaponInventory inventory;    // Reference to your existing WeaponInventory
     public List<Transform> weaponSlots;  // child transforms around player
     public GameObject bulletPrefab;
- 
+
     private List<WeaponSO> equippedWeapons = new List<WeaponSO>();
 
     void Awake()
@@ -60,8 +60,8 @@ public class v2WeaponManager : MonoBehaviour
             // Rotate weapon sprite toward mouse 
             slot.up = direction;
 
-            float angleStep =  projectileCount > 1 ? projectileSpread / (projectileCount - 1f) : 0f;
-            float startAngle = projectileCount > 1 ? -projectileSpread / 2f : 0f;
+            float angleStep = weapon.projectileCount > 1 ? projectileSpread / (projectileCount - 1f) : 0f;
+            float startAngle = weapon.projectileCount > 1 ? -projectileSpread / 2f : 0f;
 
             for (int j = 0; j < projectileCount; j++)
             {
@@ -75,20 +75,19 @@ public class v2WeaponManager : MonoBehaviour
                 Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
                 if (rb != null)
                 {
-                    float projectileSpeed = 15f; // Replace with weapon.projectileSpeed if available
-                    rb.velocity = projectile.transform.up * projectileSpeed;
+                    rb.velocity = projectile.transform.up * weapon.projectileSpeed;
                 }
-        if (projectile.TryGetComponent<Projectile>(out Projectile ProjectileScript))
+                if (projectile.TryGetComponent<Projectile>(out Projectile ProjectileScript))
                 {
                     //  4 required parameters in Projectile.cs
                     ProjectileScript.Initialize(weapon.projectileSpeed, weapon.damage, weapon.projectileCount,  //weapon);   
                     weapon);
                 }
-                // projectile.transform.up points in the direction of spreadRotation
-               
-                }
+
             }
         }
+    }
+
     
 
     // Call this if inventory updates (player adds a weapon mid-game)
