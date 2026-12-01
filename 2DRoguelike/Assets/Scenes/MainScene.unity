@@ -660,6 +660,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627ff89bef2cfca4e93d7467e8ed1a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  openShop: {fileID: 0}
   playerCurrency: {fileID: 1183110454}
   weaponInventory: {fileID: 1183110453}
   playerStats: {fileID: 1183110448}
@@ -695,8 +696,10 @@ MonoBehaviour:
   Scaling: 0
   WaveAmount: 0
   WaveActive: 0
+  currentWave: 0
   spawnRate: 1
   BasicEnemy: {fileID: 8971840052728973215, guid: 2981c5793a464524395d53c94db9cbba, type: 3}
+  Boss: {fileID: 0}
   NEnemy: 0
   UEnemy: 0
   EnemyStats: {fileID: 5734325046311758238, guid: 2981c5793a464524395d53c94db9cbba, type: 3}
@@ -704,6 +707,7 @@ MonoBehaviour:
   - {fileID: -444678978, guid: 8526afe48a93884428763aa116f4d972, type: 3}
   - {fileID: 21300000, guid: 5758f3b0578cb0a4d8e4ef90b841d851, type: 3}
   SpawnTHingya: {x: 0, y: 0, z: 0}
+  BossSpawned: 0
   EnemyList: []
   player: {fileID: 1183110444}
   EnemySpawns:
@@ -3091,7 +3095,6 @@ MonoBehaviour:
   xpValue: 1
   goldValue: 1
   goldOrbPrefab: {fileID: 1086962609720489199, guid: 6993e470e854373428da93b70e2344ea, type: 3}
-  proj: {fileID: 4493983500933458435, guid: 72657a49539485043bc7fe7af565a4a5, type: 3}
   EnemyStats: {fileID: 5734325046311758238, guid: 2981c5793a464524395d53c94db9cbba, type: 3}
 --- !u!212 &1047152287
 SpriteRenderer:
@@ -3370,6 +3373,7 @@ GameObject:
   - component: {fileID: 1183110454}
   - component: {fileID: 1183110455}
   - component: {fileID: 1183110456}
+  - component: {fileID: 1183110457}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -3457,6 +3461,7 @@ MonoBehaviour:
   regenInterval: 0
   regenAmount: 0
   EnemyStats: {fileID: 5734325046311758238, guid: 2981c5793a464524395d53c94db9cbba, type: 3}
+  ProjStuff: {fileID: 0}
   regenTimer: 0
 --- !u!212 &1183110449
 SpriteRenderer:
@@ -3652,6 +3657,36 @@ MonoBehaviour:
   slipperyTraction: 0.05
   currentTraction: 0
   moveSpeed: 5
+--- !u!114 &1183110457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183110444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Actions: {fileID: -944628639613478452, guid: fd589acd913162143b48d2ea1e005687, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: 
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &1185829575
 GameObject:
   m_ObjectHideFlags: 0
@@ -11959,36 +11994,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2af3e16fda1a15e4395c4bc00d782a66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 100
-  height: 100
-  noiseScale: 15
-  seed: 200
-  groundTilemap: {fileID: 1305852260}
-  biomes:
-  - biomeName: volcantic
-    minHeight: 0
-    groundTiles:
-    - {fileID: 0}
-    propPrefabs: []
-    propSpawnChance: 0
-  - biomeName: volcantic
-    minHeight: 0
-    groundTiles:
-    - {fileID: 0}
-    propPrefabs: []
-    propSpawnChance: 0
-  - biomeName: volcantic
-    minHeight: 0
-    groundTiles:
-    - {fileID: 0}
-    propPrefabs: []
-    propSpawnChance: 0
-  - biomeName: volcantic
-    minHeight: 0
-    groundTiles:
-    - {fileID: 0}
-    propPrefabs: []
-    propSpawnChance: 0
 --- !u!4 &1885379512
 Transform:
   m_ObjectHideFlags: 0
