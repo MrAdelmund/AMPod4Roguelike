@@ -8,9 +8,9 @@ using UnityUtils;
 using static UnityEditor.Experimental.GraphView.GraphView;
 public class EnemyWaves : MonoBehaviour
 {
-    
-    [Header("Wave Info")]
 
+    [Header("Wave Info")]
+    public bool Endless;
     public float Scaling;
     public float WaveAmount;
     public bool WaveActive;
@@ -136,6 +136,11 @@ public class EnemyWaves : MonoBehaviour
                 GameObject g = Instantiate(Boss, EnemySpawns[f].position, Quaternion.identity);
                 
                 BossSpawned = true;
+            }
+            if (currentWave > 10 && Endless == false)
+            {
+                SceneManager.LoadScene("WinScene");
+                Endless = true;
             }
             
         }
