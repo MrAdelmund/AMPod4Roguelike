@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -13,13 +14,14 @@ public class EnemyWaves : MonoBehaviour
     public float Scaling;
     public float WaveAmount;
     public bool WaveActive;
-
+    public int currentWave = 0;
     [Header("Spawn Settings")]
     public float spawnRate = 1f;
     
 
     [Header("Enemy Info")]
     public GameObject BasicEnemy;
+    public GameObject Boss;
     // Normal enemy basically the common slime
     public float NEnemy;
     // Anything other then a Basic enemy, like Shielders, Snowman ETC.
@@ -27,8 +29,9 @@ public class EnemyWaves : MonoBehaviour
     [SerializeField] private ChaseScript EnemyStats;
     public Sprite[] SpriteList;
     public Vector3 SpawnTHingya;
-
+    public bool BossSpawned;
     public GameObject[] EnemyList;
+    
     GameObject Player;
 
     [Header("References")]
@@ -36,7 +39,7 @@ public class EnemyWaves : MonoBehaviour
     public GameObject player;
     public Transform[] EnemySpawns;
     public Transform spawnPos;
-
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -53,7 +56,7 @@ public class EnemyWaves : MonoBehaviour
         {
 
             WaveAmount = WaveAmount + 1;
-
+            currentWave++;
             for (int i = 0; i < 25; i++)
             {
                 int R = Random.Range(1, 101);
@@ -123,6 +126,16 @@ public class EnemyWaves : MonoBehaviour
                     UEnemy = UEnemy - 1;
                     spawnRate = 1.5f;
                 }
+            }
+            if (currentWave == 5 && BossSpawned == false)
+            {
+                EnemyStats.maxHealth = 2000f;
+                EnemyStats.moveSpeed = 2f;
+                EnemyStats.Edamage = 30f;
+                int f = Random.Range(0, EnemySpawns.Length);
+                GameObject g = Instantiate(Boss, EnemySpawns[f].position, Quaternion.identity);
+                
+                BossSpawned = true;
             }
             
         }

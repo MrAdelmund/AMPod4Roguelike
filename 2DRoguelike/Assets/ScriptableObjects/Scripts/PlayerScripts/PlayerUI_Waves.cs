@@ -1,19 +1,24 @@
-using UnityEngine;
-using UnityEngine.UI;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
-
-public class PlayerUI_Waves : MonoBehaviour
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+public class PlayerUIWaves : MonoBehaviour
 {
-    private WaveManager wave;
+    private EnemyWaves enemyWaves;
     [SerializeField] private TMP_Text waveText;
-
-    void Start()
+    private float lastWaveAmount = -1f;
+    private void Start()
     {
-        wave = GameObject.FindGameObjectWithTag("GameManager").GetComponent<WaveManager>();
-    }
-
+        enemyWaves = FindFirstObjectByType<EnemyWaves>();
+        enemyWaves.currentWave = 0;
+}
     private void Update()
     {
-        waveText.text = $"Wave: {wave.currentWave}";
+        if (enemyWaves != null && enemyWaves.currentWave != lastWaveAmount)
+            waveText.text = $"wave: {enemyWaves.currentWave}";
+
+       
     }
 }
