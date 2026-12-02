@@ -8,13 +8,15 @@ using UnityUtils;
 using static UnityEditor.Experimental.GraphView.GraphView;
 public class EnemyWaves : MonoBehaviour
 {
-    
-    [Header("Wave Info")]
+     
+     [Header("Wave Info")]
 
     public float Scaling;
     public float WaveAmount;
     public bool WaveActive;
+    public int currentWave = 0;
 
+    public int tileswap = 0;
     [Header("Spawn Settings")]
     public float spawnRate = 1f;
     
@@ -34,12 +36,15 @@ public class EnemyWaves : MonoBehaviour
     
     GameObject Player;
 
+
     [Header("References")]
     // Finds basic stuff like player, what points to spawn the enemy from
     public GameObject player;
     public Transform[] EnemySpawns;
     public Transform spawnPos;
-    
+    public TileMapSwap tileMapSwap;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -50,40 +55,57 @@ public class EnemyWaves : MonoBehaviour
     }
     void nextWave()
     {
-
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        if (enemies.Length <= 0 && NEnemy == 0 && UEnemy == 0 && SceneManager.GetActiveScene().name != "Shop")
-        {
-
-            WaveAmount = WaveAmount + 1;
-
-            for (int i = 0; i < 25; i++)
+       
+      {
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+            if (enemies.Length <= 0 && NEnemy == 0 && UEnemy == 0 && SceneManager.GetActiveScene().name != "Shop")
             {
-                int R = Random.Range(1, 101);
-                if (R < 81)
+               
+                WaveAmount = WaveAmount + 1;
+                currentWave++;
+                for (int i = 0; i < 25; i++)
                 {
-                    NEnemy = NEnemy + 1;
-                }
-                else
-                {
-                    if (R >= 81)
+                    int R = Random.Range(1, 101);
+                    if (R < 81)
                     {
-                        UEnemy = UEnemy + 1;
+                        NEnemy = NEnemy + 1;
+                    }
+                    else
+                    {
+                        if (R >= 81)
+                        {
+                            UEnemy = UEnemy + 1;
+                        }
                     }
                 }
+                WaveActive = true;
+             
             }
-            WaveActive = true;
-
+           
         }
-
     }
     // Update is called once per frame
+    
     void Update()
     {
         spawnRate -= Time.deltaTime;
-        
-        nextWave();
-        SpawnInWave();
+       
+        //nextWave();
+        //SpawnInWave();
+        if (!WaveActive) { nextWave(); tileMapSwap.tileswaper(); }
+        else { SpawnInWave(); CheckIfWaveEnded(); }
+    }
+
+    private void CheckIfWaveEnded()
+    { 
+        if (NEnemy == 0 && UEnemy == 0 )
+        {
+            if (GameObject.FindGameObjectsWithTag("Enemy").Length == 0)
+            {
+                WaveActive = false;
+            }
+        }
+
     }
     void SpawnInWave()
     {
@@ -127,7 +149,7 @@ public class EnemyWaves : MonoBehaviour
                     spawnRate = 1.5f;
                 }
             }
-            if (WaveAmount == 10 && BossSpawned == false)
+            if (currentWave == 5 && BossSpawned == false)
             {
                 EnemyStats.maxHealth = 2000f;
                 EnemyStats.moveSpeed = 2f;

@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class WinSceneReturn : MonoBehaviour
 {
+    
     public static string lastSceneName = "MainScene";
     private InputAction escapeAction;
     void Awake()
@@ -25,6 +26,7 @@ public class WinSceneReturn : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(lastSceneName);
+        
     }
     // Start is called before the first frame update
     void Start()

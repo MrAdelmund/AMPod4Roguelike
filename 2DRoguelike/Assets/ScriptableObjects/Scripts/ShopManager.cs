@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -5,6 +6,14 @@ using UnityEngine.UI;
 
 public class ShopManager : MonoBehaviour
 {
+   
+
+
+    private float cooldownDuration = 30;
+    private bool isReady = true;
+    [Header("ui panels")]
+    public GameObject openShop;
+
     [Header("References")]
     public PlayerCurrency playerCurrency;
     public WeaponInventory weaponInventory;
@@ -37,12 +46,15 @@ public class ShopManager : MonoBehaviour
 
     public void OpenShop()
     {
-        shopPanel.SetActive(true);
-        GenerateShopItems();
-        DisplayShop();
-        UpdateGoldUI();
+        if (isReady == true)
+        {
+            shopPanel.SetActive(true);
+            GenerateShopItems();
+            DisplayShop();
+            UpdateGoldUI();
 
-        Time.timeScale = 0f;
+            Time.timeScale = 0f;
+        }
     }
 
     void GenerateShopItems()
@@ -71,7 +83,7 @@ public class ShopManager : MonoBehaviour
 
     void DisplayShop()
     {
-        rerollButton.GetComponentInChildren<TMP_Text>().text = "Reroll: "+ currentRerollCost.ToString();
+        rerollButton.GetComponentInChildren<TMP_Text>().text = "Reroll: " + currentRerollCost.ToString();
         foreach (Transform t in statContainer) Destroy(t.gameObject);
         foreach (Transform t in weaponContainer) Destroy(t.gameObject);
         foreach (Transform t in relicContainer) Destroy(t.gameObject);
@@ -139,7 +151,21 @@ public class ShopManager : MonoBehaviour
     {
         shopPanel.SetActive(false);
         Time.timeScale = 1f;
-        FindObjectOfType<WaveManager>().OnShopClosed();
+        // FindObjectOfType<WaveManager>().OnShopClosed();
         currentRerollCost = baseRerollCost;
+        StartCoroutine(cooldownForShop());
     }
+
+    IEnumerator cooldownForShop()
+    {
+        openShop.SetActive(false);
+        isReady = false;
+
+        yield return new WaitForSeconds(cooldownDuration);
+
+        openShop.SetActive(true);
+        isReady = true;
+    }
+
 }
+
