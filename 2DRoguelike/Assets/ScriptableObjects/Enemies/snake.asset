@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: 
   sprite: {fileID: 0}
-  maxHealth: 200
-  moveSpeed: 3
+  maxHealth: 30
+  moveSpeed: 5
   damage: 30
   spawnWeight: 1
   enemyPrefab: {fileID: 0}

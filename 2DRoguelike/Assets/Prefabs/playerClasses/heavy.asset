@@ -17,8 +17,8 @@ MonoBehaviour:
   icon: {fileID: 1370348810383296446, guid: 6bff0dab762b12240b1345b3a93dbc76, type: 3}
   defultClass: {fileID: 0}
   maxHealth: 200
-  moveSpeed: 3
-  damageMultiplier: 1
+  moveSpeed: 3.5
+  damageMultiplier: 1.5
   regenInterval: 0.5
   regenAmount: 0.2
   startingWeapon: {fileID: 11400000, guid: d7e0558d77fbc7b49bb72eef771c2310, type: 2}

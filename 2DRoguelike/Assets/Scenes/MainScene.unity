@@ -740,7 +740,6 @@ MonoBehaviour:
   newfloorTileMap: {fileID: 1501516049}
   SwapTilePerRounds: 1
   enemyWaves: {fileID: 249567943}
-  isUsingNewMap: 0
 --- !u!114 &249567945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -755,7 +754,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   oldfloorTileMap: {fileID: 1550878522}
   newfloorTileMap: {fileID: 1501516049}
-  SwapTilePerRounds: 1
+  SwapTilePerRounds: 3
   enemyWaves: {fileID: 249567943}
 --- !u!1 &326136217
 GameObject:
