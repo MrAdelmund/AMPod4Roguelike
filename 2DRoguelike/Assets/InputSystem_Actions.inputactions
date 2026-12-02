@@ -97,15 +97,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "GameoverReload",
-                    "type": "Button",
-                    "id": "a34584fe-2253-4bb9-94ad-a5cbd91a83cc",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "WinSceneReload",
                     "type": "Button",
                     "id": "e0a171c1-b8ee-4a94-bf11-791376ee91d6",
@@ -644,17 +635,6 @@
                 },
                 {
                     "name": "",
-                    "id": "899b6dc0-0b79-43bf-a76b-a5bac87c8ff0",
-                    "path": "<Keyboard>/escape",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "GameoverReload",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "cf98969a-eca7-4c9a-9cc7-ef0335a5f583",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
@@ -667,7 +647,7 @@
                 {
                     "name": "",
                     "id": "40cdd605-635c-4486-bb7e-d84a5a22b00b",
-                    "path": "<Keyboard>/p",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

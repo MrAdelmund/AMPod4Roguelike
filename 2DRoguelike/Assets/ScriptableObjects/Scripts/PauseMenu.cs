@@ -10,6 +10,7 @@ public class PauseMenu : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1.0f;
+        GetComponent<Canvas>().enabled = false;
     }
 
     // Update is called once per frame
@@ -22,8 +23,8 @@ public class PauseMenu : MonoBehaviour
     }
     public void PauseGame()
     {
-        Time.timeScale = 0;
         GetComponent<Canvas>().enabled = true;
+        Time.timeScale = 0;
     }
     public void Restart()
     {
@@ -39,7 +40,8 @@ public class PauseMenu : MonoBehaviour
     }
     public void Resume()
     {
-        Time.timeScale = 1.0f;
+        Debug.Log("Resume button clicked");
         GetComponent<Canvas>().enabled = false;
+        Time.timeScale = 1.0f;
     }
 }
