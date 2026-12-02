@@ -1,6 +1,7 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Enemy : MonoBehaviour
@@ -24,6 +25,7 @@ public class Enemy : MonoBehaviour
     [HideInInspector] public EnemySO GetData() => data;
     [SerializeField] private ChaseScript EnemyStats;
 
+    
     public void Initialize(EnemySO enemyData, GameObject playerTransform)
     {
         data = enemyData;
@@ -120,5 +122,7 @@ public class Enemy : MonoBehaviour
             player.TakeDamage(data.damage);
         }
     }
+
+    
 }
 

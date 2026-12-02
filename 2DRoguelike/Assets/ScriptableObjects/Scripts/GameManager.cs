@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,10 +11,11 @@ public class GameManager : MonoBehaviour
     public WeaponController weaponController;
     public WeaponInventory playerInventory;
     public PlayerClassSO SelectedClass { get; private set; }
+    
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (Instance != null && Instance != this )
         {
             Destroy(gameObject);
             return;
@@ -35,7 +38,10 @@ public class GameManager : MonoBehaviour
         playerStats.Initialize(SelectedClass);
         // Add the starting weapon to the player's inventory
         playerInventory.AddWeapon(SelectedClass.startingWeapon);
-
+        if (SceneManager.GetActiveScene().name == "GameOver")
+            {
+            Destroy(gameObject);
+        }
     }
 
 }
